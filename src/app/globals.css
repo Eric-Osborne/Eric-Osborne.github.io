@@ -1,0 +1,718 @@
+@import "tailwindcss";
+
+/*
+ * Color. No color value is written in this file. The six --tone-* values come from src/data/site.ts (layout.tsx puts them
+ * on the <html> element), and everything below is mixed from them, once for light and once for dark.
+ */
+:root {
+  color-scheme: light dark;
+  --ground: color-mix(in oklab, var(--tone-tint) 40%, white);
+  --leaf: white;
+  --ink: var(--tone-deep);
+  --ink-soft: color-mix(in oklab, var(--tone-deep) 78%, var(--ground));
+  --accent: var(--tone-primary);
+  --hollow: color-mix(in oklab, var(--tone-primary) 66%, var(--ground));
+  --rule: color-mix(in oklab, var(--tone-mid) 24%, var(--ground));
+  --side: clamp(1.25rem, 5vw, 3.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: color-mix(in oklab, var(--tone-deep) 58%, black);
+    --leaf: color-mix(in oklab, var(--tone-deep) 82%, black);
+    --ink: var(--tone-tint);
+    --ink-soft: color-mix(in oklab, var(--tone-tint) 76%, var(--ground));
+    --accent: var(--tone-on-dark);
+    --hollow: color-mix(in oklab, var(--tone-on-dark) 66%, var(--ground));
+    --rule: color-mix(in oklab, var(--tone-on-dark) 26%, var(--ground));
+  }
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+    /* What is reached by keyboard or by a link is never under the badge or the foot. */
+    scroll-padding-block: 4rem 5rem;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    font-family: var(--font-text-face), Charter, Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.55;
+  }
+  main {
+    flex: 1;
+  }
+  main:focus {
+    outline: none;
+  }
+  /* Always smaller than the words on the door above it. */
+  h1 {
+    font-size: clamp(1.875rem, 4.4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+  strong {
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--ground);
+  }
+}
+
+@layer components {
+  .frame {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: var(--side);
+  }
+  .skip {
+    position: absolute;
+    left: -999rem;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    padding: 0.5rem 0.75rem;
+    background: var(--ground);
+  }
+  .text-link {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /*
+   * The notice. A window that is answered before the page can be used; then a badge on every page. The banner carries the same
+   * words where scripts are off, where the window cannot open, and on paper. Nothing in it moves.
+   */
+  .notice-banner {
+    padding-block: 1rem;
+    border-bottom: 2px dashed var(--hollow);
+    background: var(--leaf);
+  }
+  .notice-banner p {
+    max-width: 48rem;
+  }
+  [data-notice="ready"] .notice-banner,
+  .badge {
+    display: none;
+  }
+  [data-notice="ready"] .badge {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--ground);
+  }
+  .badge button {
+    margin-block: 0.375rem;
+    padding: 0.25rem 0.75rem;
+    border: 2px dashed var(--hollow);
+    border-radius: 4px;
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .badge button:hover {
+    border-color: var(--accent);
+    background: var(--leaf);
+  }
+  .badge button span {
+    color: var(--ink-soft);
+  }
+  .notice {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 2px dashed var(--hollow);
+    border-radius: 4px;
+    background: var(--ground);
+    color: var(--ink);
+    overflow: auto;
+  }
+  .notice::backdrop {
+    background: color-mix(in oklab, var(--tone-deep) 88%, transparent);
+  }
+  html:has(.notice[open]) {
+    overflow: hidden;
+  }
+  .notice > div {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 5vw, 2.25rem);
+  }
+  .notice h2 {
+    font-size: clamp(1.75rem, 5vw, 2.375rem);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .notice h2:focus {
+    outline: none;
+  }
+  .notice p + p {
+    margin-top: 0.75rem;
+  }
+  .notice-answers {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  .notice-answers > * {
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+  .notice-go {
+    background: var(--accent);
+    color: var(--ground);
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+  .notice-go:hover {
+    background: var(--ink);
+  }
+  .notice-answers button {
+    border: 1px solid var(--hollow);
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .notice-answers button:hover {
+    border-color: var(--accent);
+    background: var(--leaf);
+  }
+
+  .bar nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 2rem;
+    padding-block: 0.875rem;
+  }
+  .bar nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.375rem;
+  }
+  .bar nav a {
+    display: inline-block;
+    padding-block: 0.375rem;
+    text-decoration: underline transparent 2px;
+    text-underline-offset: 0.35em;
+  }
+  .bar nav a:hover {
+    color: var(--accent);
+  }
+  .bar nav a[aria-current] {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+  /* The door to his own site: the first link and the largest words on every page. */
+  .door {
+    display: block;
+    background: var(--tone-deep);
+    color: var(--tone-tint);
+  }
+  .door:focus-visible {
+    outline-color: var(--tone-on-dark);
+    outline-offset: -8px;
+  }
+  .door > .frame {
+    display: grid;
+    align-items: center;
+    gap: 2rem;
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .door-label {
+    display: block;
+    max-width: 14em;
+    font-size: clamp(2.25rem, 6.6vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.14em;
+    text-wrap: balance;
+  }
+  .door:hover .door-label {
+    text-decoration-thickness: 5px;
+  }
+  .door-address {
+    display: block;
+    margin-top: 0.875rem;
+    font-size: 1.375rem;
+    color: var(--tone-on-dark-soft);
+  }
+  .door-front > .frame {
+    padding-block: clamp(2.5rem, 7vw, 5rem);
+  }
+  .door-front .door-label {
+    font-size: clamp(2.75rem, 9vw, 5.25rem);
+  }
+  .facing-pages {
+    width: min(100%, 20rem);
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  .door .facing-pages {
+    display: none;
+    stroke: var(--tone-on-dark);
+  }
+  .facing-pages .dotted {
+    stroke-dasharray: 0.1 14.7;
+  }
+  .facing-pages .fold {
+    stroke-width: 3;
+  }
+
+  .block > h2 {
+    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    line-height: 1.15;
+  }
+
+  .source {
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+
+  .page-head {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .lede {
+    margin-top: 1rem;
+    max-width: 36rem;
+    color: var(--ink-soft);
+  }
+  .block > .lede {
+    margin-top: 0.5rem;
+  }
+  .block + .block {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  /* A row of the open book: a firm left page, the fold, and the source on the facing page. */
+  .rows {
+    margin-top: 1.25rem;
+  }
+  .row {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .left p,
+  .right p {
+    max-width: 34rem;
+  }
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .left h3 + p,
+  .left h2 + p,
+  .words + p {
+    margin-top: 0.25rem;
+  }
+  .words {
+    font-size: 1.3125rem;
+    line-height: 1.4;
+  }
+  .dates h2 {
+    font-size: 1.875rem;
+    line-height: 1.1;
+  }
+  .one-word {
+    margin-top: 1rem;
+  }
+  .one-word div {
+    display: grid;
+    gap: 0 2rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .one-word dt {
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+  .row-kept {
+    border-top: 0;
+    padding-block: 0.5rem 0;
+  }
+  .row-kept .left,
+  .give-kept {
+    border: 2px dashed var(--hollow);
+    border-radius: 4px;
+    padding: 1.125rem 1.25rem;
+    color: var(--ink-soft);
+  }
+  .row-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin-top: 0.5rem;
+  }
+  .row-links a {
+    padding-block: 0.25rem;
+  }
+  .source-note {
+    margin-bottom: 0.375rem;
+    color: var(--ink);
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 1rem;
+  }
+  .tools button,
+  .window button {
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--hollow);
+    border-radius: 4px;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .tools button:hover,
+  .window button:hover {
+    border-color: var(--accent);
+    background: var(--leaf);
+  }
+  .tools button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ground);
+  }
+  .tools [role="status"] {
+    margin-left: 0.5rem;
+    color: var(--ink-soft);
+  }
+
+  .topics {
+    margin-top: 1rem;
+  }
+  .topics li {
+    padding-block: 0.625rem;
+    font-size: clamp(1.375rem, 3.2vw, 1.75rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .after {
+    margin-top: 0.75rem;
+  }
+  .heard {
+    margin-block: 1rem 1.25rem;
+  }
+  .heard li {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr auto;
+    gap: 0 1rem;
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--rule);
+  }
+  .heard .when,
+  .heard .kind {
+    color: var(--ink-soft);
+  }
+
+  .book {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(2rem, 5vw, 3.5rem) 1rem;
+  }
+  .stand-in .facing-pages {
+    width: min(100%, 16rem);
+  }
+  .stand-in figcaption {
+    margin-top: 1rem;
+    max-width: 24rem;
+    font-size: 1.0625rem;
+    color: var(--ink-soft);
+  }
+  .book-subtitle {
+    margin-top: 0.875rem;
+    font-size: 1.375rem;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .book dl {
+    margin-block: 1.5rem 1rem;
+  }
+  .book dl div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .book dt {
+    color: var(--ink-soft);
+  }
+  .book .source {
+    margin-top: 1rem;
+  }
+
+  .give-words {
+    display: grid;
+    gap: 1rem;
+    max-width: 36rem;
+  }
+  .window {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--ground);
+    color: var(--ink);
+    overflow: auto;
+  }
+  .window::backdrop {
+    background: color-mix(in oklab, var(--tone-deep) 70%, transparent);
+  }
+  .window > div {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  .window h2 {
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+  .window-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .turn {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .turn a {
+    padding-block: 0.5rem;
+  }
+  .turn a:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.2em;
+  }
+  .turn span {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .friend {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+    padding-block: 1.5rem 3rem;
+    border-top: 1px solid var(--rule);
+  }
+  .friend p {
+    max-width: 38rem;
+    color: var(--ink-soft);
+  }
+  .friend p + p {
+    margin-top: 0.5rem;
+  }
+
+  /* The foot stays at the bottom of the window. Its line, and the button that shows, follow the reader; nothing in it moves by itself. */
+  .foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    border-top: 1px solid var(--rule);
+    background: var(--ground);
+    font-size: 1rem;
+  }
+  .foot-line {
+    position: absolute;
+    inset: -2px 0 auto;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(var(--read, 0));
+    transform-origin: left;
+  }
+  .foot > .frame {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+  }
+  .foot-cookie {
+    flex: none;
+    line-height: 0;
+  }
+  .foot-cookie:empty {
+    display: none;
+  }
+  .foot ul {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .foot li a {
+    display: inline-block;
+    padding: 0.625rem 0.125rem;
+  }
+  .foot li a:focus-visible {
+    outline-offset: -3px;
+  }
+  .foot-more,
+  .foot-up {
+    display: none;
+    position: absolute;
+    right: var(--side);
+    bottom: calc(100% + 0.75rem);
+    min-height: 2.75rem;
+    border: 1px solid var(--hollow);
+    border-radius: 2rem;
+    background: var(--ground);
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .foot-more {
+    padding: 0.25rem 1.125rem;
+  }
+  .foot-up {
+    width: 2.75rem;
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+  .foot-more:hover,
+  .foot-up:hover {
+    border-color: var(--accent);
+    background: var(--leaf);
+  }
+  .foot[data-at="top"] .foot-more,
+  .foot[data-at="along"] .foot-up {
+    display: block;
+  }
+
+  /* The cookie and its card (public/cookie, the shared pattern), in this home's paint. */
+  :root {
+    --cookie-dough: var(--leaf);
+    --cookie-edge: var(--accent);
+    --cookie-chip: var(--accent);
+    --cookie-bg: var(--ground);
+    --cookie-ink: var(--ink);
+    --cookie-muted: var(--ink-soft);
+    --cookie-rule: var(--rule);
+    --cookie-accent: var(--accent);
+    --cookie-on-accent: var(--ground);
+    --cookie-focus: var(--accent);
+    --cookie-radius: 4px;
+    --cookie-backdrop: color-mix(in oklab, var(--tone-deep) 70%, transparent);
+  }
+  .cookie-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1rem;
+  }
+  .cookie-jumps button {
+    min-height: 2.75rem;
+    padding: 0.25rem 1rem;
+    border: 1px solid var(--hollow);
+    border-radius: 4px;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .cookie-jumps button:hover {
+    border-color: var(--accent);
+    background: var(--leaf);
+  }
+
+  @media (min-width: 54rem) {
+    .door-front > .frame {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+    .door .facing-pages {
+      display: block;
+      width: 100%;
+    }
+    .one-word div {
+      grid-template-columns: 12rem 1fr;
+      align-items: baseline;
+    }
+    .row,
+    .friend {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 0 4rem;
+    }
+    .friend {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    }
+    .book {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+  }
+}
+
+@media print {
+  .foot {
+    position: static;
+  }
+  .foot-line,
+  .foot-cookie,
+  .foot-more,
+  .foot-up,
+  .cookie-card,
+  .notice,
+  .badge {
+    display: none !important;
+  }
+  .notice-banner {
+    display: block !important;
+  }
+}
+
+/* Nothing on these pages moves by itself. */

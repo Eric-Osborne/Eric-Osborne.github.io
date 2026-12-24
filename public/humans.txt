@@ -1,0 +1,12 @@
+# humans.txt: who made this site
+
+UNOFFICIAL. This is not Eric Osborne's own site. It is a friend's tribute beside it.
+
+Made by:        a friend, Christopher (drasticstatic on GitHub), https://github.com/drasticstatic
+Helped by:      Alfred (Claude Code), an AI helper
+Not made by:    Eric Osborne. He has not been asked about it and has not agreed to anything (true on December 24, 2026).
+About:          what Eric Osborne has published, each line traced to his own page
+His own site:   https://ericsosborne.com/
+
+It is his to keep, or gone: one word from Eric Osborne changes this site, hands it over or closes it.
+A question or a complaint about it goes to https://github.com/drasticstatic, not to him.
