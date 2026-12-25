@@ -51,8 +51,9 @@ the top of every page. It is [`src/components/Notice.tsx`](./src/components/Noti
 ## <img src="assets/icons/footprints.svg" width="24" height="24" alt=""> Finding your way on a page
 
 The badge stays at the top of the window and the foot stays at the bottom. A line along the foot fills as a page is read, *More below* shows while a
-page is at its top, and a round button goes back up. The cookie in the foot is a drawing: it opens a card that says what is kept on a device, with two
-buttons, *Jump to the top* and *Jump to the bottom*. The card is the lab's [shared pattern](https://github.com/drasticstatic/my-template/tree/main/patterns/the-cookie), copied unchanged; its list is
+page is at its top, and two round buttons go up to the top and down to the foot of the page. The cookie in the foot is a drawing: it opens a card that says what is kept on a device, with two
+round buttons of its own when the card is taller than the window. Both are the lab's shared patterns, copied unchanged: [the cookie](https://github.com/drasticstatic/my-template/tree/main/patterns/the-cookie) and
+[up and down](https://github.com/drasticstatic/my-template/tree/main/patterns/up-and-down). The cookie's list is
 [`public/cookie/remembers.js`](./public/cookie/remembers.js), and `scripts/check-remembers.py` fails if anything is kept that is not on it.
 
 ## <img src="assets/icons/eye.svg" width="24" height="24" alt=""> See it live

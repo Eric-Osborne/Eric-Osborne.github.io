@@ -139,15 +139,17 @@ test("no form, no frame, no cookie, and no picture of anyone", () => {
   assert.deepEqual(files.filter((f) => /\.(jpe?g|png|webp|avif|gif|heic)$/i.test(f)), []);
 });
 
-test("the foot is on every page, with the cookie's place, his own site first, and the two ways to move", () => {
+test("the foot is on every page, with the cookie's place, his own site first, and the files that draw the cookie and the two round buttons", () => {
   for (const f of real) {
     const html = read(f);
     const foot = html.slice(html.indexOf('<footer class="foot"'), html.indexOf("</footer>"));
     assert.match(foot, /data-cookie=""/, f);
     assert.equal(foot.match(/<a [^>]*href="([^"]+)"/)?.[1], site.door.href, f);
-    assert.ok(words(foot).includes(site.foot.more) && foot.includes(`aria-label="${site.foot.up}"`), f);
   }
-  for (const f of ["remembers.js", "cookie.js", "jump.js"]) assert.ok(readFileSync(path.join("out/cookie", f), "utf8").length > 500, f);
+  for (const f of ["cookie/remembers.js", "cookie/cookie.js", "nav/nav.js"]) assert.ok(readFileSync(path.join("out", f), "utf8").length > 500, f);
+  // they are the shared patterns at the versions with both ways to move, on the page and in the card
+  assert.match(readFileSync("out/cookie/cookie.js", "utf8"), /version: "1\.[2-9]/);
+  assert.match(readFileSync("out/nav/nav.js", "utf8"), /Back to the top[\s\S]*To the foot of the page/);
   // the one thing kept is on the cookie's list, under its real name
   const kept = readFileSync("src/components/Notice.tsx", "utf8").match(/K="([^"]+)"/)[1];
   assert.ok(readFileSync("out/cookie/remembers.js", "utf8").includes(`key: "${kept}"`));

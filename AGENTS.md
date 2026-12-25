@@ -64,8 +64,8 @@ Welcome. This home is for him, and there is room here for you too. A friend set 
 - The door to ericsosborne.com stays the first link and the largest words on every page. The notice, its badge and *Who set this up* stay too.
 - **A firm line is something a public page says. A dotted line is a place kept for him.**
 - No picture of anyone. `npm test` refuses one.
-- `public/cookie/cookie.js` and `cookie.css` are the lab's shared pattern: leave them as they are. The list is `remembers.js`, and the two jump
-  buttons are `jump.js`.
+- `public/cookie/cookie.js` and `cookie.css`, and `public/nav/` (the two round buttons), are the lab's shared patterns: leave them as they
+  are. The cookie's list is `remembers.js`.
 - Leave the components, styles, workflow and scripts alone unless you are asked to change them by name.
 
 ## Never add these

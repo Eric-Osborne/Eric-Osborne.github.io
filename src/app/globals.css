@@ -559,7 +559,7 @@
     margin-top: 0.5rem;
   }
 
-  /* The foot stays at the bottom of the window. Its line, and the button that shows, follow the reader; nothing in it moves by itself. */
+  /* The foot stays at the bottom of the window. Its line follows the reader; nothing in it moves by itself. */
   .foot {
     position: sticky;
     bottom: 0;
@@ -590,11 +590,23 @@
     display: none;
   }
   .foot ul {
+    --fade-left: 0rem;
+    --fade-right: 0rem;
     display: flex;
+    flex: 1;
     gap: 1.5rem;
+    min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
     white-space: nowrap;
+    /* A link that does not fit fades out, so the row shows that it moves sideways. */
+    mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+  }
+  .foot ul[data-more-left] {
+    --fade-left: 2rem;
+  }
+  .foot ul[data-more-right] {
+    --fade-right: 2rem;
   }
   .foot li a {
     display: inline-block;
@@ -603,37 +615,6 @@
   .foot li a:focus-visible {
     outline-offset: -3px;
   }
-  .foot-more,
-  .foot-up {
-    display: none;
-    position: absolute;
-    right: var(--side);
-    bottom: calc(100% + 0.75rem);
-    min-height: 2.75rem;
-    border: 1px solid var(--hollow);
-    border-radius: 2rem;
-    background: var(--ground);
-    color: var(--accent);
-    cursor: pointer;
-  }
-  .foot-more {
-    padding: 0.25rem 1.125rem;
-  }
-  .foot-up {
-    width: 2.75rem;
-    font-size: 1.25rem;
-    line-height: 1;
-  }
-  .foot-more:hover,
-  .foot-up:hover {
-    border-color: var(--accent);
-    background: var(--leaf);
-  }
-  .foot[data-at="top"] .foot-more,
-  .foot[data-at="along"] .foot-up {
-    display: block;
-  }
-
   /* The cookie and its card (public/cookie, the shared pattern), in this home's paint. */
   :root {
     --cookie-dough: var(--leaf);
@@ -648,26 +629,9 @@
     --cookie-focus: var(--accent);
     --cookie-radius: 4px;
     --cookie-backdrop: color-mix(in oklab, var(--tone-deep) 70%, transparent);
+    /* Up and down (public/nav, the shared pattern) takes the cookie's paint. "More below" stands above the foot. */
+    --nav-foot: 3.3rem;
   }
-  .cookie-jumps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.625rem;
-    margin-top: 1rem;
-  }
-  .cookie-jumps button {
-    min-height: 2.75rem;
-    padding: 0.25rem 1rem;
-    border: 1px solid var(--hollow);
-    border-radius: 4px;
-    color: var(--accent);
-    cursor: pointer;
-  }
-  .cookie-jumps button:hover {
-    border-color: var(--accent);
-    background: var(--leaf);
-  }
-
   @media (min-width: 54rem) {
     .door-front > .frame {
       grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
@@ -703,8 +667,6 @@
   }
   .foot-line,
   .foot-cookie,
-  .foot-more,
-  .foot-up,
   .cookie-card,
   .notice,
   .badge {
@@ -716,3 +678,9 @@
 }
 
 /* Nothing on these pages moves by itself. */
+
+/* The two buttons stand in the foot's own row, at its right end. Outside the layers, because nav.css is too. */
+.foot > .frame > .nav-jump {
+  position: static;
+  transform: none;
+}

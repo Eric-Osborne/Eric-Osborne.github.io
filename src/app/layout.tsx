@@ -9,6 +9,7 @@ import Notice from "@/components/Notice";
 import Turn from "@/components/Turn";
 import { site } from "@/data/site";
 import "../../public/cookie/cookie.css";
+import "../../public/nav/nav.css";
 import "./globals.css";
 
 /* The typeface is a file in this repository (src/fonts, with its license), served from this site itself. */

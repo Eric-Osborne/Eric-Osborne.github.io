@@ -89,10 +89,8 @@ export const site = {
     back: "Back to the index",
   },
 
-  /** The foot that stays at the bottom of the window: the cookie, these links, and the two words that move a reader. */
+  /** The foot that stays at the bottom of the window: the cookie, these links, and two round buttons. */
   foot: {
-    more: "More below",
-    up: "Back to the top",
     links: [
       { label: "ericsosborne.com, his own site", href: OWN },
       { label: "This home on GitHub", href: "https://github.com/Eric-Osborne" },
