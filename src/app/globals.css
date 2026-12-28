@@ -109,6 +109,23 @@
    * The notice. A window that is answered before the page can be used; then a badge on every page. The banner carries the same
    * words where scripts are off, where the window cannot open, and on paper. Nothing in it moves.
    */
+  /* The one line that says whose this is. It goes when the page scrolls; the badge under it stays. Where the banner shows, the banner says it. */
+  .top-line {
+    display: none;
+    padding-block: 0.625rem;
+    font-size: 1rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  [data-notice="ready"] .top-line {
+    display: block;
+  }
+  .top-line a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
   .notice-banner {
     padding-block: 1rem;
     border-bottom: 2px dashed var(--hollow);
@@ -669,6 +686,7 @@
   .foot-cookie,
   .cookie-card,
   .notice,
+  .top-line,
   .badge {
     display: none !important;
   }

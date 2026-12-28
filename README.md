@@ -35,7 +35,8 @@ between the quote marks, and commit. Before you do, read the rules in [`AGENTS.m
 
 | Setting | Today | What it does |
 | --- | --- | --- |
-| `standing` | `"not-asked"` | **the one switch of the notice.** It becomes `"told"` or `"his-word"` only when that has really happened. The record has the same switch (`STANDING` in `changelog-astro`); the reading room's window, `UNOFFICIAL.md`, `humans.txt` and `llms.txt` carry the words written out, and `npm test` fails here until they match |
+| `standing`, in `src/data/standing.ts` | `"unofficial"` | **the one switch.** `"unofficial"`: a line at the top of every page, the notice and the badge. `"with-permission"`: one quiet line at the foot instead. `"theirs"`: the foot says only what Eric Osborne wants said. It moves only on Eric Osborne's own word, and `move-the-switch.py` in the home's lab moves it here, in the record and on the organization's page together |
+| `asked`, beside it | `"not-asked"` | read only while the home is unofficial. It becomes `"told"` once Eric Osborne knows of this home |
 | `indexable` | `false` | search engines are asked not to list the site. It becomes `true` only on Eric Osborne's word |
 | `pages` | six | the pages, in the order they turn |
 | `kept` | `Kept for Eric` | what a dotted place says. Never fill one with a guess |
