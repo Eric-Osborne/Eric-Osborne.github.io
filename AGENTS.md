@@ -58,10 +58,10 @@ Welcome. This home is for him, and there is room here for you too. A friend set 
   you change a line, and change the day with it. Words in `words` are the page's own, copied exactly. A line without a public page is not added.
 - **`site.ts`** holds the settings and every other word. `indexable` changes only on Eric Osborne's word. Every page carries
   `noindex`, `public/robots.txt` explains why search engines are not blocked, and there is no sitemap.
-- **`standing`** in `site.ts` is the one switch of the notice. It changes only when what it says has really happened, on Christopher's or Eric
-  Osborne's word, together with `STANDING` in `changelog-astro` and the written-out words in `reading-room-public/index.html`,
-  `UNOFFICIAL.md`, `public/humans.txt` and `public/llms.txt`.
-- The door to ericsosborne.com stays the first link and the largest words on every page. The notice, its badge and *Who set this up* stay too.
+- **`standing`** in `standing.ts` is the one switch that says how things stand with Eric Osborne: `unofficial`, `with-permission` or `theirs`.
+  Only Eric Osborne's own word moves it. Never edit it alone: the lab's `move-the-switch.py` moves it here, in the record and on the
+  organization's page together, and lists what is left to change by hand. `npm run check-standings` builds and tests all three.
+- The door to ericsosborne.com stays the first link and the largest words on every page. The notice, the line at the top, the badge and *Who set this up* stay too while the home is unofficial.
 - **A firm line is something a public page says. A dotted line is a place kept for him.**
 - No picture of anyone. `npm test` refuses one.
 - `public/cookie/cookie.js` and `cookie.css`, and `public/nav/` (the two round buttons), are the lab's shared patterns: leave them as they

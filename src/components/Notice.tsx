@@ -1,8 +1,10 @@
 import { site } from "@/data/site";
+import { own, says } from "@/data/standing";
 
 /*
  * The notice. On the first page of a visit it is a window that must be answered before the page can be used; after that a badge
- * stays on every page and opens it again. The words stand in the page itself three ways: this banner (shown where scripts are off or
+ * stays on every page and opens it again. One calm line under it says the same. All of it is here only while the home is unofficial
+ * (src/data/standing.ts). The words stand in the page itself three ways: this banner (shown where scripts are off or
  * the window cannot open, and on paper), the window, and the badge in Bar.tsx.
  *
  * The script runs as soon as the browser has read the window, before the rest of the page is drawn, so the page is never usable
@@ -30,14 +32,14 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 if(!ok)open()})()`;
 
 export default function Notice() {
-  const { title, made, standings, real, his, go, stay } = site.notice;
-  const standing = standings[site.standing];
+  const { title, made, stands, real, his, go, stay, badge, badgeHint } = site.notice;
+  if (!says.top) return null;
   return (
     <>
       <div className="notice-banner">
         <div className="frame">
           <p>
-            <strong>{title}.</strong> {made} {standing} {real} {his}{" "}
+            <strong>{title}.</strong> {made} {stands} {real} {his}{" "}
             <a href={site.door.href} className="text-link">
               {go}
             </a>
@@ -51,7 +53,7 @@ export default function Notice() {
           </h2>
           <div id="notice-words">
             <p>{made}</p>
-            <p>{standing}</p>
+            <p>{stands}</p>
             <p>{real}</p>
             <p>{his}</p>
           </div>
@@ -66,6 +68,19 @@ export default function Notice() {
         </div>
       </dialog>
       <script dangerouslySetInnerHTML={{ __html: SCRIPT }} />
+      <p className="frame top-line">
+        {says.top.before}
+        <a href={own.href}>{own.label}</a>
+        {says.top.after}
+      </p>
+      <div className="badge">
+        <div className="frame">
+          <button type="button" data-notice-open="" aria-haspopup="dialog">
+            {badge}
+            <span> ({badgeHint})</span>
+          </button>
+        </div>
+      </div>
     </>
   );
 }

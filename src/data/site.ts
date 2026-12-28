@@ -4,25 +4,19 @@
  * To change what the site says, change the text between the quote marks and save. The rules for words are in AGENTS.md.
  */
 
-const OWN = "https://ericsosborne.com/";
+import { own, says, stands } from "./standing.ts";
 
-/** How this home stands with Eric Osborne. One value below, `standing`, chooses the words of the notice on every page. */
-const STANDINGS = {
-  "not-asked": "Eric Osborne has not been asked about it and has not agreed to anything.",
-  told: "Eric Osborne has been told about it and has not agreed to anything.",
-  "his-word": "Eric Osborne knows about it and has said that it may stay.",
-} as const;
+/* How this home stands with Eric Osborne is ONE SWITCH, in standing.ts beside this file. */
+
+const OWN = own.href;
 
 export const site = {
   /** Whose site this is, said first. Never only Eric Osborne's name: that would read as his own site. */
-  title: "A home set up for Eric Osborne by a friend",
+  title: says.title,
   name: "Eric Osborne",
   organization: "Eric-Osborne",
   address: "https://eric-osborne.github.io/",
   language: "en-US",
-
-  /** THE ONE SWITCH: "not-asked", "told" or "his-word". It changes only when that has really happened, on Christopher's or Eric Osborne's word. */
-  standing: "not-asked" as keyof typeof STANDINGS,
 
   /** false = search engines are asked not to list the site. It changes only on Eric Osborne's own word. */
   indexable: false,
@@ -44,7 +38,7 @@ export const site = {
   door: { label: "Go to Eric Osborne’s own site", address: "ericsosborne.com", href: OWN },
 
   /** The sentence under the title on the front page. */
-  line: "A friend’s index of what Eric Osborne has published, each line traced to his own page.",
+  line: says.lead,
 
   /** The pages, in the order they turn. */
   pages: [
@@ -63,7 +57,7 @@ export const site = {
   notice: {
     title: "This is not Eric Osborne’s own site",
     made: "It was made by a friend, Christopher (drasticstatic on GitHub), not by Eric Osborne.",
-    standings: STANDINGS,
+    stands,
     real: "His own site, ericsosborne.com, is the real front door.",
     his: "It is a friend’s tribute beside his, open to everyone, and his to keep or gone on one word from him.",
     go: "Go to Eric Osborne’s own site",
@@ -100,7 +94,6 @@ export const site = {
 
   ui: {
     skip: "Skip to the page",
-    description:
-      "Unofficial. A friend’s index of what Eric Osborne has published, each line traced to his own page. Made by drasticstatic, not by Eric Osborne. His own site is ericsosborne.com.",
+    description: says.description,
   },
 };
