@@ -72,9 +72,9 @@ export const site = {
     before: "This home was set up for Eric Osborne by a friend, Christopher (",
     name: "drasticstatic",
     href: "https://github.com/drasticstatic",
-    after: " on GitHub), before he was asked.",
+    after: " on GitHub), before Eric Osborne was asked.",
     stands:
-      "One word from him changes it, hands it over or closes it. Nothing here speaks for Eric Osborne, for any church or for any publisher.",
+      "One word from Eric Osborne changes it, hands it over or closes it. It is still finding its fit with what Eric Osborne is doing, and becomes Eric Osborne’s only if Eric Osborne takes the keys. Nothing here speaks for Eric Osborne, for any church or for any publisher.",
   },
 
   notFound: {

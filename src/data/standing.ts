@@ -16,7 +16,7 @@ export const standing = "unofficial" as Standing;
 export const asked = "not-asked" as "not-asked" | "told";
 
 /** What Eric Osborne wants said at the foot once the keys are Eric Osborne's. Eric Osborne's own words, or empty: then nothing is said. */
-export const theirWords = "Hello";
+export const theirWords = "";
 
 /** Eric Osborne's own site: the real one, whatever the standing. */
 export const own = { href: "https://ericsosborne.com/", label: "ericsosborne.com" };
@@ -46,12 +46,12 @@ export const everyStanding: Record<Standing, Says> = {
   unofficial: {
     top: {
       before: "Unofficial: a friend set this site up, not Eric Osborne. Eric Osborne’s own site, ",
-      after: ", is the real one, and one word from Eric Osborne hands this one over or takes it down.",
+      after: ", is the real one. This one is still finding its fit, and one word from Eric Osborne hands it over or takes it down.",
     },
     foot: null,
     title: "A home set up for Eric Osborne by a friend",
     tag: " (unofficial)",
-    description: `Unofficial. ${LEAD} Made by a friend, not by Eric Osborne. Eric Osborne’s own site is ${own.label}.`,
+    description: `Unofficial. ${LEAD} Made by a friend, not by Eric Osborne, and still finding its fit. Eric Osborne’s own site is ${own.label}.`,
     lead: LEAD,
   },
   "with-permission": {
