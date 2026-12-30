@@ -59,7 +59,7 @@ export const site = {
     made: "It was made by a friend, Christopher (drasticstatic on GitHub), not by Eric Osborne.",
     stands,
     real: "His own site, ericsosborne.com, is the real front door.",
-    his: "It is a friend’s tribute beside his, open to everyone, and his to keep or gone on one word from him.",
+    his: "It is a friend’s tribute beside Eric Osborne’s own site, open to everyone. It is still finding its fit with what Eric Osborne is doing, and becomes Eric Osborne’s only if Eric Osborne takes the keys. One word from Eric Osborne keeps it or closes it.",
     go: "Go to Eric Osborne’s own site",
     stay: "I understand, show me this page",
     badge: "Unofficial: set up by a friend",
