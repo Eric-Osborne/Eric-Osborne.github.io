@@ -31,7 +31,7 @@ const plain = (html) => words(html).replace(/ ([,.])/g, "$1");
 test("the one switch: three standings, and each says what is true of it", () => {
   assert.deepEqual(Object.keys(everyStanding), ["unofficial", "with-permission", "theirs"]);
   const { unofficial: now, "with-permission": yes, theirs } = everyStanding;
-  assert.match(flat(now.top), /^Unofficial: a friend set this site up, not Eric Osborne\. .* is the real one, and one word from Eric Osborne hands this one over or takes it down\.$/);
+  assert.match(flat(now.top), /^Unofficial: a friend set this site up, not Eric Osborne\. .* is the real one\. This one is still finding its fit, and one word from Eric Osborne hands it over or takes it down\.$/);
   assert.equal(now.foot, null);
   assert.match(now.title + now.tag, / by a friend \(unofficial\)$/);
   for (const s of [yes, theirs]) {
@@ -93,8 +93,8 @@ test("the notice is on every page, before anything else: a window, the same word
 test("who made it is said in full at the foot of every page, and whom it does not speak for", whileUnofficial, () => {
   for (const f of real) {
     const text = words(read(f));
-    assert.match(text, /set up for Eric Osborne by a friend, Christopher \( ?drasticstatic ?on GitHub\), before he was asked/, f);
-    assert.match(text, /One word from him changes it, hands it over or closes it\. Nothing here speaks for Eric Osborne, for any church or for any publisher/, f);
+    assert.match(text, /set up for Eric Osborne by a friend, Christopher \( ?drasticstatic ?on GitHub\), before Eric Osborne was asked/, f);
+    assert.match(text, /One word from Eric Osborne changes it, hands it over or closes it\. It is still finding its fit with what Eric Osborne is doing, and becomes Eric Osborne['’]s only if Eric Osborne takes the keys\. Nothing here speaks for Eric Osborne, for any church or for any publisher/, f);
   }
 });
 
@@ -201,6 +201,7 @@ test("the files the README and the rules carry say it is public, unofficial and 
   for (const f of ["README.md", "UNOFFICIAL.md"]) {
     const text = readFileSync(f, "utf8");
     assert.ok(text.indexOf("Unofficial") >= 0 && text.indexOf("Unofficial") < 80, f);
-    assert.ok(text.indexOf("is his to keep, or gone, on one word from him") < 1200 && /is his to keep, or gone, on one word from him/i.test(text), f);
+    const word = text.search(/One word from Eric Osborne keeps it or closes it/);
+    assert.ok(word >= 0 && word < 1400 && /becomes Eric Osborne's only if Eric Osborne takes the keys/.test(text), f);
   }
 });
